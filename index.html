@@ -1,1 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — To-Do Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Column: Date, Progress, Theme & Add Form -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div>
+          <h1 class="brand-title">TaskFlow</h1>
+          <p id="current-date" class="current-date"></p>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
 
+      <!-- Overall Progress Card -->
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>Overall Progress</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="progress-stats">
+          <span id="completed-count">0 Completed</span>
+          <span id="total-count">0 Total</span>
+        </div>
+      </div>
+
+      <!-- Add Task Form -->
+      <form id="task-form" class="task-form">
+        <h2>New Task</h2>
+        <div class="form-group">
+          <label for="task-input">Task Title</label>
+          <input
+            type="text"
+            id="task-input"
+            placeholder="e.g., Complete JavaScript module"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-date">Due Date</label>
+            <input type="date" id="task-date" />
+          </div>
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">+ Add Task</button>
+      </form>
+    </aside>
+
+    <!-- Right Column: Task List & Filters -->
+    <main class="main-content">
+      <div class="list-header">
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <button id="clear-completed" class="btn-ghost">Clear Completed</button>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <div id="empty-state" class="empty-state hidden">
+        <p>No tasks found here. Add a task on the left to get started!</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
